@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 70;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -125,6 +125,8 @@
 		04D704DF2FB8F08E009E13EB /* AuthEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04D704DE2FB8F08E009E13EB /* AuthEndpoint.swift */; };
 		459E38262FE699570095A3C3 /* SessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38252FE699570095A3C3 /* SessionRepository.swift */; };
 		459E38282FE6997A0095A3C3 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38272FE6997A0095A3C3 /* SessionRepositoryImpl.swift */; };
+		459E38322FE699570095A3C3 /* BasePresentor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38312FE699570095A3C3 /* BasePresentor.swift */; };
+		459E38342FE6997A0095A3C3 /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38332FE6997A0095A3C3 /* ViewState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -248,11 +250,9 @@
 		04D704DE2FB8F08E009E13EB /* AuthEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthEndpoint.swift; sourceTree = "<group>"; };
 		459E38252FE699570095A3C3 /* SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepository.swift; sourceTree = "<group>"; };
 		459E38272FE6997A0095A3C3 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
+		459E38312FE699570095A3C3 /* BasePresentor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasePresentor.swift; sourceTree = "<group>"; };
+		459E38332FE6997A0095A3C3 /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		459E381F2FE68F150095A3C3 /* View */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = View; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		044833C72F5CA9FD005FC6EC /* Frameworks */ = {
@@ -683,6 +683,15 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
+		459E381F2FE68F150095A3C3 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				459E38312FE699570095A3C3 /* BasePresentor.swift */,
+				459E38332FE6997A0095A3C3 /* ViewState.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
 		04B35C572F5D4F370039122A /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -879,9 +888,6 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				459E381F2FE68F150095A3C3 /* View */,
-			);
 			name = Flaveur;
 			packageProductDependencies = (
 			);
@@ -960,6 +966,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				459E38322FE699570095A3C3 /* BasePresentor.swift in Sources */,
+				459E38342FE6997A0095A3C3 /* ViewState.swift in Sources */,
 				459E38262FE699570095A3C3 /* SessionRepository.swift in Sources */,
 				04AF16852FC2E95C00356E1C /* AuthCoordinatorPresentor.swift in Sources */,
 				04AF16812FC2E53900356E1C /* AuthDIContainer.swift in Sources */,
