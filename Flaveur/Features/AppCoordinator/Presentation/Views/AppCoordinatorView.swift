@@ -19,7 +19,7 @@ struct AppCoordinatorView: View {
         ZStack {
             switch appCoordinator.appFlow {
             case .SPLASH:
-                Text("Splash View")
+                SplashView()
                     .transition(.opacity) // Fade out splash smoothly
                 
             case .ON_BOARDING:

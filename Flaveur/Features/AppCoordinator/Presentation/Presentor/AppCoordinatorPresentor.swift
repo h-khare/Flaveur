@@ -19,7 +19,7 @@ enum AppFlow: String, CaseIterable{
 final class AppCoordinatorPresentor:  ObservableObject{
     
     //MARK: - Properties
-    @Published var appFlow: AppFlow = .ON_BOARDING
+    @Published var appFlow: AppFlow = .SPLASH
     
     // MARK: - Initializer
     init(){

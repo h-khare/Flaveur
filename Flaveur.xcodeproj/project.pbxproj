@@ -127,6 +127,7 @@
 		459E38282FE6997A0095A3C3 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38272FE6997A0095A3C3 /* SessionRepositoryImpl.swift */; };
 		459E38322FE699570095A3C3 /* BasePresentor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38312FE699570095A3C3 /* BasePresentor.swift */; };
 		459E38342FE6997A0095A3C3 /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459E38332FE6997A0095A3C3 /* ViewState.swift */; };
+		7E20F49030C4A74B00FF0CE0 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E20F48F30C4A74B00FF0CE0 /* SplashView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -252,6 +253,7 @@
 		459E38272FE6997A0095A3C3 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
 		459E38312FE699570095A3C3 /* BasePresentor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasePresentor.swift; sourceTree = "<group>"; };
 		459E38332FE6997A0095A3C3 /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
+		7E20F48F30C4A74B00FF0CE0 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -424,6 +426,7 @@
 		044833DC2F5CBE23005FC6EC /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				7E20F48E30C4A73C00FF0CE0 /* Splash */,
 				459E38292FE6A1050095A3C3 /* Main */,
 				0405BB9C2F818B4100CB2986 /* AppCoordinator */,
 				0405BB9A2F818B2A00CB2986 /* Authentication */,
@@ -683,15 +686,6 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
-		459E381F2FE68F150095A3C3 /* View */ = {
-			isa = PBXGroup;
-			children = (
-				459E38312FE699570095A3C3 /* BasePresentor.swift */,
-				459E38332FE6997A0095A3C3 /* ViewState.swift */,
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
 		04B35C572F5D4F370039122A /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -866,11 +860,28 @@
 			path = Endpoints;
 			sourceTree = "<group>";
 		};
+		459E381F2FE68F150095A3C3 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				459E38312FE699570095A3C3 /* BasePresentor.swift */,
+				459E38332FE6997A0095A3C3 /* ViewState.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
 		459E38292FE6A1050095A3C3 /* Main */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = Main;
+			sourceTree = "<group>";
+		};
+		7E20F48E30C4A73C00FF0CE0 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				7E20F48F30C4A74B00FF0CE0 /* SplashView.swift */,
+			);
+			path = Splash;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1043,6 +1054,7 @@
 				048757662FC245A8008E9378 /* LoginEntity.swift in Sources */,
 				04BAE3F82F82DD2900C0511A /* CookingLevelView.swift in Sources */,
 				04BD22A92F8A4A1900BF5FBB /* LoginView.swift in Sources */,
+				7E20F49030C4A74B00FF0CE0 /* SplashView.swift in Sources */,
 				04B35C3B2F5D4B290039122A /* DarkColorPalette.swift in Sources */,
 				04638F232FC225BE006CCAE4 /* NetworkError.swift in Sources */,
 				0487574D2FC22EF6008E9378 /* RequestInterceptor.swift in Sources */,
