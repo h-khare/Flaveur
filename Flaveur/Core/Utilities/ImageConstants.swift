@@ -61,6 +61,12 @@ enum AppImage: String {
     // Header
     case back = "back"
     
+    // Tab Image
+    case home
+    case community
+    case category
+    case profile
+    
     var image: Image {
         Image(self.rawValue)
     }

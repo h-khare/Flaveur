@@ -7,32 +7,32 @@
 
 import SwiftUI
 
-//MARK: - OnboardingFirst
+// MARK: - PreferenceView
 struct PreferenceView: View {
-    
-    //MARK: - Properties
-    @EnvironmentObject var theme: ThemeManager
-    @EnvironmentObject private var appCoordinator: AppCoordinatorPresentor
-    @EnvironmentObject var onboardCoordinator: OnboardCoordinatorPresentor
-    @StateObject var presentor: PreferencePresentor
+
+    // MARK: - Properties
+    @EnvironmentObject private var theme: ThemeManager
+    @EnvironmentObject private var appCoordinator: AppCoordinator
+    @EnvironmentObject private var onboardingCoordinator: OnboardingCoordinator
+    @StateObject private var viewModel: PreferenceViewModel
     @Namespace private var animation
-    
-    //MARK: - Body
+
+    // MARK: - Initializer
+    init(viewModel: @autoclosure @escaping () -> PreferenceViewModel) {
+        _viewModel = StateObject(wrappedValue: viewModel())
+    }
+
+    // MARK: - Body
     var body: some View {
-        ///Main Content
-        ///
         contentView()
     }
 }
 
-//MARK: - Extension Onboarding
-extension PreferenceView{
-    
-    /// Content View
+// MARK: - Subviews
+private extension PreferenceView {
+
     @ViewBuilder
-    private func contentView() -> some View {
-        // We use a ZStack or apply ignoresSafeArea to the main VStack
-        // to ensure the images behind the text reach the top/bottom.
+    func contentView() -> some View {
         VStack(alignment: .center, spacing: 0) {
             header()
             preferenceSteps()
@@ -40,81 +40,79 @@ extension PreferenceView{
             footer()
         }
     }
-    
-    private func mainContent() -> some View {
-        TabView(selection: $presentor.preferenceStep) {
-            
-            CookingLevelView(presentor: presentor)
+
+    func mainContent() -> some View {
+        TabView(selection: $viewModel.preferenceStep) {
+            CookingLevelView(viewModel: viewModel)
                 .tag(PreferenceSteps.cookingLevel)
-            
-            CuisinesPreferenceView(presentor: presentor)
+
+            CuisinesPreferenceView(viewModel: viewModel)
                 .tag(PreferenceSteps.preferences)
-            
-            AllergicView(presentor: presentor)
+
+            AllergicView(viewModel: viewModel)
                 .tag(PreferenceSteps.allergic)
         }
-        .tabViewStyle(.page(indexDisplayMode: .never)) // hide dots if you want
-        .animation(.easeInOut, value: presentor.preferenceStep)
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .animation(.easeInOut, value: viewModel.preferenceStep)
     }
-    
-    private func preferenceSteps() -> some View{
-        HStack(spacing:0){
+
+    func preferenceSteps() -> some View {
+        HStack(spacing: 0) {
             ForEach(PreferenceSteps.allCases, id: \.rawValue) { step in
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(presentor.preferenceStep == step ? Color.primaryDark : .clear)
+                    .fill(viewModel.preferenceStep == step ? Color.primaryDark : .clear)
                     .frame(width: 65, height: 12)
                     .matchedGeometryEffect(id: step, in: animation)
             }
-        }.background(theme.currentTheme.colors.seprator)
-            .cornerRadius(12, corners: .allCorners)
-            .padding(.top, 5)
-            .padding(.bottom, 42)
+        }
+        .background(theme.currentTheme.colors.seprator)
+        .cornerRadius(12, corners: .allCorners)
+        .padding(.top, 5)
+        .padding(.bottom, 42)
     }
-    
-    /// Onboarding Header
-    /// Onboarding Header
-    ///
-    private func header() -> some View{
-        HStack{
-            Button{
+
+    func header() -> some View {
+        HStack {
+            Button {
                 withAnimation {
-                    switch presentor.preferenceStep {
+                    switch viewModel.preferenceStep {
                     case .cookingLevel:
-                        onboardCoordinator.pop()
+                        onboardingCoordinator.pop()
                     case .preferences:
-                        presentor.preferenceStep = .cookingLevel
+                        viewModel.preferenceStep = .cookingLevel
                     case .allergic:
-                        presentor.preferenceStep = .preferences
+                        viewModel.preferenceStep = .preferences
                     }
                 }
-            } label:{
+            } label: {
                 Image(appImage: .back)
-            }.padding(.horizontal,20)
-                .padding(.top, 10)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
             Spacer()
         }
     }
-    
-    /// Footer
-    ///
-    private func footer() -> some View{
-        HStack{
-            if presentor.preferenceStep == .preferences{
+
+    func footer() -> some View {
+        HStack {
+            if viewModel.preferenceStep == .preferences {
                 button("Skip", color: theme.currentTheme.colors.primary, background: theme.currentTheme.colors.primaryLight) {
-                    
+                    withAnimation {
+                        viewModel.preferenceStep = .allergic
+                    }
                 }
             }
-            
+
             button("Continue", color: theme.currentTheme.colors.background, background: theme.currentTheme.colors.primary) {
                 withAnimation {
-                    switch presentor.preferenceStep {
+                    switch viewModel.preferenceStep {
                     case .cookingLevel:
-                        presentor.preferenceStep = .preferences
+                        viewModel.preferenceStep = .preferences
                     case .preferences:
-                        presentor.preferenceStep = .allergic
+                        viewModel.preferenceStep = .allergic
                     case .allergic:
-                        UserDefaultManager.shared.isOnboard = true
-                        appCoordinator.updateFlow(to: .AUTH)
+                        viewModel.completeOnboarding()
+                        appCoordinator.updateFlow(to: .auth)
                     }
                 }
             }
@@ -122,15 +120,11 @@ extension PreferenceView{
         .padding(.top, 20)
         .padding(.horizontal, 36)
     }
-    
-    /// Common Button Component
-    ///
-    private func button(_ text: String, color: Color, background: Color, callback: @escaping () -> Void) -> some View{
-        Button{
-            callback()
-        } label: {
+
+    func button(_ text: String, color: Color, background: Color, callback: @escaping () -> Void) -> some View {
+        Button(action: callback) {
             AppText(text, style: .recipeTitle, color: color)
-                .padding(.vertical,11)
+                .padding(.vertical, 11)
                 .frame(maxWidth: 200)
                 .background(background)
                 .clipShape(RoundedRectangle(cornerRadius: 30))
@@ -138,13 +132,12 @@ extension PreferenceView{
     }
 }
 
-struct PreferenceView_PreviewProvider: PreviewProvider{
-    @StateObject static private var themeManager = ThemeManager.create()
-    @StateObject static var onBoardCoordinator: OnboardCoordinatorPresentor = OnboardCoordinatorPresentor(onboardDIContainer: OnboardDIContainer())
-    
-    static var previews: some View{
-        PreferenceView(presentor: PreferencePresentor())
-            .environmentObject(themeManager)
-            .environmentObject(onBoardCoordinator)
-    }
+// MARK: - Preview
+#Preview {
+    let sessionRepository = SessionRepositoryImpl()
+    let container = OnboardingDIContainer(sessionRepository: sessionRepository)
+    PreferenceView(viewModel: container.makePreferenceViewModel())
+        .environmentObject(ThemeManager.create())
+        .environmentObject(AppCoordinator(sessionRepository: sessionRepository))
+        .environmentObject(container.onboardingCoordinator)
 }

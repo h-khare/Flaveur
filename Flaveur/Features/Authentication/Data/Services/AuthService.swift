@@ -7,8 +7,7 @@
 
 import Foundation
 
-
-public protocol AuthService{
-    func loginUser(payload: LoginEntityPayload) async throws -> UserDTO
-    func registerUser(payload: SignupEntityPayload) async throws -> UserDTO
+public protocol AuthService {
+    func loginUser(payload: LoginRequestDTO) async throws -> UserDTO
+    func registerUser(payload: SignupRequestDTO) async throws -> UserDTO
 }
