@@ -8,15 +8,19 @@
 import Foundation
 
 public final class AuthenticationInterceptor: RequestInterceptor {
-    
-    public init() {}
-    
+    private let tokenProvider: @Sendable () -> String?
+
+    public init(tokenProvider: @escaping @Sendable () -> String? = {
+        UserDefaultManager.shared.fetchOptional(forKey: .token)
+    }) {
+        self.tokenProvider = tokenProvider
+    }
+
     public func intercept(_ request: URLRequest) async throws -> URLRequest {
         var modifiedRequest = request
-        // Pretend we fetch this securely from Keychain or User Defaults
-        let secureToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-        
-        modifiedRequest.setValue("Bearer \(secureToken)", forHTTPHeaderField: "Authorization")
+        if let token = tokenProvider(), !token.isEmpty {
+            modifiedRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
         return modifiedRequest
     }
 }

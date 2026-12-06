@@ -6,26 +6,26 @@
 //
 
 import SwiftUI
+
 @main
 struct FlaveurApp: App {
-    
-    //MARK: - Properties
+
+    // MARK: - Properties
     @StateObject private var themeManager = ThemeManager.create()
-    @StateObject private var container = DIContainer()
-    
-    // Computed Properties
+    @StateObject private var container = AppDIContainer()
+
     private var colorScheme: SwiftUI.ColorScheme? {
         switch themeManager.appColorScheme {
         case .system:
-            return .light
+            return nil
         case .light:
             return .light
         case .dark:
             return .dark
         }
     }
-    
-    //MARK: - Body
+
+    // MARK: - Body
     var body: some Scene {
         WindowGroup {
             AppCoordinatorView()
@@ -39,33 +39,13 @@ struct FlaveurApp: App {
     }
 }
 
-//MARK: - AppPreview
-struct FlaveurApp_PreviewProvider: PreviewProvider{
-    
-    //MARK: - Properties
-    @StateObject static private var themeManager = ThemeManager.create()
-    @StateObject static private var container = DIContainer()
-    // Computed Properties
-    static private var colorScheme: SwiftUI.ColorScheme? {
-        switch themeManager.appColorScheme {
-        case .system:
-            return .light
-        case .light:
-            return .light
-        case .dark:
-            return .dark
-        }
-    }
-    
-    //MARK: - Body
-    static var previews: some View{
-        AppCoordinatorView()
-            .environmentObject(themeManager)
-            .environmentObject(container)
-            .environmentObject(container.appCoordinator)
-            .environment(\.themeManager, themeManager)
-            .environment(\.theme, themeManager.currentTheme)
-            .preferredColorScheme(colorScheme)
-    }
-    
+#Preview {
+    let themeManager = ThemeManager.create()
+    let container = AppDIContainer()
+    AppCoordinatorView()
+        .environmentObject(themeManager)
+        .environmentObject(container)
+        .environmentObject(container.appCoordinator)
+        .environment(\.themeManager, themeManager)
+        .environment(\.theme, themeManager.currentTheme)
 }

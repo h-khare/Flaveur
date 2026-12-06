@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol AuthRepository{
-    func login(credentials: LoginEntityPayload) async throws -> UserDTO
-    func registerUser(credentials: SignupEntityPayload) async throws -> UserDTO
+protocol AuthRepository {
+    func login(credentials: LoginCredentials) async throws -> AuthSession
+    func registerUser(data: SignupData) async throws -> AuthSession
 }
