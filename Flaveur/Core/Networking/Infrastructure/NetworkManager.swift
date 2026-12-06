@@ -52,7 +52,7 @@ public actor NetworkManager: NetworkService {
     ///   - endpoint: An object implementing the structural layout maps of an individual endpoint resource.
     ///   - responseModel: The expected data target layout mapping signature.
     /// - Returns: A decoded model instance matching the specified blueprint layout parameters.
-    public func request<T: Decodable>(
+    public nonisolated func request<T: Decodable>(
         endpoint: Endpoint,
         responseModel: T.Type
     ) async throws -> T {

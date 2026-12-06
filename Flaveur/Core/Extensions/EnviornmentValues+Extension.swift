@@ -16,6 +16,10 @@ private struct CurrentThemeKey: EnvironmentKey {
     static let defaultValue: AppTheme = LightTheme()
 }
 
+private struct IsTabSelectedKey: EnvironmentKey {
+    static let defaultValue: Bool = true
+}
+
 // MARK: - Environment Values Extension
 extension EnvironmentValues {
     var themeManager: ThemeManager? {
@@ -26,5 +30,10 @@ extension EnvironmentValues {
     var theme: AppTheme {
         get { self[CurrentThemeKey.self] }
         set { self[CurrentThemeKey.self] = newValue }
+    }
+    
+    var isTabSelected: Bool {
+        get { self[IsTabSelectedKey.self] }
+        set { self[IsTabSelectedKey.self] = newValue }
     }
 }

@@ -39,8 +39,6 @@ public enum RecipeEndpoint: Endpoint{
             return credentials
         case .register(let payload):
             return payload
-        default:
-            return nil
         }
     }
     

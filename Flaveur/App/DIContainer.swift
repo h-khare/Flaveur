@@ -37,4 +37,9 @@ final class DIContainer: ObservableObject{
     lazy var authDIContainer:AuthDIContainer = {
         AuthDIContainer(networkService: networkService)
     }()
+    
+    // MARK: Main DI Container
+    lazy var mainDIContainer: MainDIContainer = {
+        MainDIContainer()
+    }()
 }

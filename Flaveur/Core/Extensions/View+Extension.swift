@@ -225,3 +225,49 @@ extension View {
             .onChange(of: second.wrappedValue) { first.wrappedValue = $0 }
     }
 }
+
+// MARK: - TabBar Item
+extension View {
+    
+    /// Registers a view as a tab inside a `CustomTabBarView` and binds its visibility to the active selection.
+    ///
+    /// - Parameters:
+    ///   - tab: The `TabItem` representing this screen in the custom tab bar.
+    ///   - selection: A binding to the currently active `TabItem` used to toggle visibility and hit testing.
+    /// - Returns: A view configured with `TabBarItemModifier` that emits its `TabItem` via `CustomTabPreferenceKey`.
+    func tabBarItem(tab: TabItem, selection: Binding<TabItem>) -> some View {
+        self
+            .modifier(TabBarItemModifier(tab: tab, selection: selection))
+    }
+    
+    /// Triggers `action` whenever this screen becomes actively visible, handling both
+    /// `NavigationStack` push/pop transitions and tab switches inside `CustomTabBarView`.
+    func onScreenAppear(perform action: @escaping () -> Void) -> some View {
+        modifier(ScreenAppearModifier(action: action))
+    }
+}
+
+// MARK: - Screen Appear Modifier
+struct ScreenAppearModifier: ViewModifier {
+    @Environment(\.isTabSelected) private var isTabSelected
+    @State private var isVisibleInStack = false
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                isVisibleInStack = true
+                if isTabSelected {
+                    action()
+                }
+            }
+            .onDisappear {
+                isVisibleInStack = false
+            }
+            .onChange(of: isTabSelected) { _, isSelected in
+                if isSelected && isVisibleInStack {
+                    action()
+                }
+            }
+    }
+}

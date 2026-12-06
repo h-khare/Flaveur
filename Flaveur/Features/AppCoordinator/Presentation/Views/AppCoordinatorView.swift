@@ -39,7 +39,9 @@ struct AppCoordinatorView: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .center)))
                 
             case .MAIN:
-                Text("Main Dashboard View")
+                MainView()
+                    .environmentObject(container.mainDIContainer)
+                    .environmentObject(container.mainDIContainer.mainCoordinatorPresentor)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
